@@ -1,0 +1,287 @@
+/* ============================================================
+   ans-rice — waybar/style.css
+   Catppuccin Mocha color theme — minimal, clean, floating bar
+   Author: ans-rice
+   Source: ~/ans-rice/waybar/style.css
+   ============================================================
+
+   CATPPUCCIN MOCHA PALETTE (reference):
+   ─────────────────────────────────────
+   Base:     #1e1e2e   ← darkest background
+   Mantle:   #181825   ← slightly darker
+   Crust:    #11111b   ← darkest
+   Surface0: #313244   ← module backgrounds
+   Surface1: #45475a   ← hover states
+   Overlay0: #6c7086   ← muted text
+   Text:     #cdd6f4   ← main text
+   Subtext1: #bac2de   ← secondary text
+   Lavender: #b4befe
+   Blue:     #89b4fa
+   Sapphire: #74c7ec
+   Sky:      #89dceb
+   Teal:     #94e2d5
+   Green:    #a6e3a1
+   Yellow:   #f9e2af
+   Peach:    #fab387
+   Maroon:   #eba0ac
+   Red:      #f38ba8
+   Mauve:    #cba6f7   ← primary accent (purple)
+   Pink:     #f5c2e7
+   Flamingo: #f2cdcd
+   Rosewater:#f5e0dc
+   ============================================================ */
+
+/* ── CSS Variables — ek jagah se sab colors change karo ─── */
+* {
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* ── Main bar — floating pill style ────────────────────── */
+window#waybar {
+    background: rgba(30, 30, 46, 0.85);    /* Base with transparency */
+    border: 1px solid rgba(180, 190, 254, 0.15);  /* Lavender border, subtle */
+    border-radius: 12px;
+    color: #cdd6f4;                         /* Text */
+    transition: background 0.3s ease;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* ── Tooltip ────────────────────────────────────────────── */
+tooltip {
+    background: #1e1e2e;
+    border: 1px solid #313244;
+    border-radius: 8px;
+    color: #cdd6f4;
+    padding: 6px 10px;
+}
+
+tooltip label {
+    color: #cdd6f4;
+}
+
+/* ══════════════════════════════════════════════════════════
+   WORKSPACES
+   ══════════════════════════════════════════════════════════ */
+
+#workspaces {
+    background: rgba(49, 50, 68, 0.6);    /* Surface0 */
+    border-radius: 10px;
+    margin: 4px 4px 4px 6px;
+    padding: 0 4px;
+}
+
+#workspaces button {
+    background: transparent;
+    color: #6c7086;                        /* Overlay0 — inactive */
+    border-radius: 8px;
+    padding: 2px 8px;
+    margin: 2px 1px;
+    min-width: 28px;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+#workspaces button:hover {
+    background: rgba(203, 166, 247, 0.15); /* Mauve tint */
+    color: #cba6f7;                        /* Mauve */
+}
+
+#workspaces button.active {
+    background: rgba(203, 166, 247, 0.25);
+    color: #cba6f7;                        /* Mauve — active accent */
+    font-size: 15px;
+}
+
+#workspaces button.urgent {
+    background: rgba(243, 139, 168, 0.25);
+    color: #f38ba8;                        /* Red — urgent */
+}
+
+/* ══════════════════════════════════════════════════════════
+   WINDOW TITLE
+   ══════════════════════════════════════════════════════════ */
+
+#window {
+    background: rgba(49, 50, 68, 0.4);
+    border-radius: 10px;
+    color: #bac2de;                        /* Subtext1 */
+    margin: 4px 2px;
+    padding: 0 12px;
+}
+
+#window:empty {
+    background: transparent;
+    padding: 0;
+}
+
+/* ══════════════════════════════════════════════════════════
+   CLOCK
+   ══════════════════════════════════════════════════════════ */
+
+#clock {
+    background: rgba(49, 50, 68, 0.6);
+    border-radius: 10px;
+    color: #cba6f7;                        /* Mauve — clock accent */
+    margin: 4px 0;
+    padding: 0 14px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   RIGHT MODULES — shared base style
+   ══════════════════════════════════════════════════════════ */
+
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#battery,
+#tray,
+#custom-power {
+    background: rgba(49, 50, 68, 0.6);
+    border-radius: 10px;
+    color: #cdd6f4;
+    margin: 4px 2px;
+    padding: 0 12px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+#pulseaudio:hover,
+#network:hover,
+#cpu:hover,
+#memory:hover,
+#battery:hover {
+    background: rgba(69, 71, 90, 0.8);    /* Surface1 hover */
+}
+
+/* ── Volume / Audio ─────────────────────────────────────── */
+
+#pulseaudio {
+    color: #89dceb;                        /* Sky */
+}
+
+#pulseaudio.muted {
+    color: #6c7086;                        /* Muted — Overlay0 */
+}
+
+/* ── Network ────────────────────────────────────────────── */
+
+#network {
+    color: #a6e3a1;                        /* Green */
+}
+
+#network.disconnected {
+    color: #f38ba8;                        /* Red — no connection */
+}
+
+/* ── CPU ────────────────────────────────────────────────── */
+
+#cpu {
+    color: #fab387;                        /* Peach */
+}
+
+#cpu.warning {
+    color: #f9e2af;                        /* Yellow */
+}
+
+#cpu.critical {
+    color: #f38ba8;                        /* Red */
+    animation: blink 1s linear infinite;
+}
+
+/* ── Memory ─────────────────────────────────────────────── */
+
+#memory {
+    color: #74c7ec;                        /* Sapphire */
+}
+
+#memory.warning {
+    color: #f9e2af;
+}
+
+#memory.critical {
+    color: #f38ba8;
+    animation: blink 1s linear infinite;
+}
+
+/* ── Battery ────────────────────────────────────────────── */
+
+#battery {
+    color: #a6e3a1;                        /* Green — good */
+}
+
+#battery.warning:not(.charging) {
+    color: #f9e2af;                        /* Yellow — low */
+}
+
+#battery.critical:not(.charging) {
+    color: #f38ba8;                        /* Red — very low */
+    animation: blink 0.5s linear infinite;
+}
+
+#battery.charging {
+    color: #a6e3a1;
+}
+
+/* ── System Tray ────────────────────────────────────────── */
+
+#tray {
+    padding: 0 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: rgba(243, 139, 168, 0.2);
+}
+
+/* ── Power button ───────────────────────────────────────── */
+
+#custom-power {
+    color: #f38ba8;                        /* Red */
+    font-size: 15px;
+    padding: 0 14px;
+    margin-right: 6px;
+    border-radius: 10px;
+}
+
+#custom-power:hover {
+    background: rgba(243, 139, 168, 0.2);
+    color: #f38ba8;
+}
+
+/* ══════════════════════════════════════════════════════════
+   ANIMATIONS
+   ══════════════════════════════════════════════════════════ */
+
+@keyframes blink {
+    to {
+        opacity: 0.4;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════
+   FIRST / LAST MODULE MARGIN FIX
+   ══════════════════════════════════════════════════════════ */
+
+#workspaces:first-child {
+    margin-left: 6px;
+}
+
+#custom-power:last-child {
+    margin-right: 6px;
+}

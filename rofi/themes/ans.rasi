@@ -1,0 +1,83 @@
+# ┌─────────────────────────────────────────┐
+# │         ans-rice Rofi Theme             │
+# │         Catppuccin Mocha                │
+# └─────────────────────────────────────────┘
+
+* {
+    bg:         #1E1E2E;
+    bg-alt:     #313244;
+    fg:         #CDD6F4;
+    fg-alt:     #6C7086;
+    accent:     #CBA6F7;
+    accent2:    #89B4FA;
+    urgent:     #F38BA8;
+    border:     #CBA6F7;
+
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    background-color: @bg;
+    border:           2px solid;
+    border-color:     @border;
+    border-radius:    12px;
+    width:            500px;
+    padding:          20px;
+}
+
+mainbox {
+    background-color: transparent;
+    children: [ inputbar, listview ];
+    spacing: 12px;
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border-radius:    8px;
+    padding:          10px 14px;
+    children:         [ prompt, entry ];
+    spacing:          8px;
+}
+
+prompt {
+    text-color: @accent;
+    font:       "JetBrainsMono Nerd Font Bold 13";
+}
+
+entry {
+    text-color:   @fg;
+    placeholder:  "Search...";
+    placeholder-color: @fg-alt;
+}
+
+listview {
+    background-color: transparent;
+    columns:     1;
+    lines:       8;
+    scrollbar:   false;
+    spacing:     4px;
+}
+
+element {
+    background-color: transparent;
+    border-radius:    8px;
+    padding:          10px 14px;
+    spacing:          10px;
+    children:         [ element-icon, element-text ];
+}
+
+element selected {
+    background-color: @bg-alt;
+    text-color:       @accent;
+}
+
+element-icon {
+    size:             24px;
+    vertical-align:   0.5;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color:     inherit;
+}

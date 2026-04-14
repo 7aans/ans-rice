@@ -1,0 +1,178 @@
+// ============================================================
+//  ans-rice — waybar/config.jsonc
+//  Status bar configuration — Catppuccin Mocha style
+//  Author: ans-rice
+//  Source: ~/ans-rice/waybar/config.jsonc
+// ============================================================
+//
+//  BEGINNER GUIDE:
+//  ────────────────────────────────────────────────────────
+//  Waybar 3 sections hain:
+//    "modules-left"   → left side (workspaces, window title)
+//    "modules-center" → center (clock)
+//    "modules-right"  → right side (system stats, tray)
+//
+//  Har module ka apna config block hota hai
+//  "layer": "top" → bar sab windows ke upar rahegi
+//  "position": "top" → screen ke upar
+// ============================================================
+
+{
+    // ── Bar appearance ──────────────────────────────────────
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "spacing": 4,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+
+    // ── Module layout ───────────────────────────────────────
+    "modules-left": [
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+
+    "modules-center": [
+        "clock"
+    ],
+
+    "modules-right": [
+        "pulseaudio",
+        "network",
+        "cpu",
+        "memory",
+        "battery",
+        "tray",
+        "custom/power"
+    ],
+
+    // ══════════════════════════════════════════════════════
+    //  LEFT MODULES
+    // ══════════════════════════════════════════════════════
+
+    // Hyprland workspaces (SUPER+1-5 se switch hote hain)
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "format": "{icon}",
+        "format-icons": {
+            "1": "󰲡",
+            "2": "󰲣",
+            "3": "󰲥",
+            "4": "󰲧",
+            "5": "󰲩",
+            "urgent": "",
+            "active": "",
+            "default": ""
+        },
+        "persistent-workspaces": {
+            "*": [1, 2, 3, 4, 5]
+        }
+    },
+
+    // Active window title
+    "hyprland/window": {
+        "format": "  {}",
+        "max-length": 40,
+        "separate-outputs": true,
+        "rewrite": {
+            "(.*) — Mozilla Firefox": "󰈹 $1",
+            "(.*) - Visual Studio Code": "󰨞 $1",
+            "(.*)kitty(.*)": "󰄛 Terminal",
+            "(.*)Thunar(.*)": "󰉋 Files",
+            "": "󰧹 Desktop"
+        }
+    },
+
+    // ══════════════════════════════════════════════════════
+    //  CENTER MODULES
+    // ══════════════════════════════════════════════════════
+
+    // Clock — date aur time
+    "clock": {
+        "timezone": "Asia/Karachi",
+        "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt><small>{calendar}</small></tt>",
+        "format": "  {:%I:%M %p}",
+        "format-alt": "  {:%a, %d %b %Y}"
+    },
+
+    // ══════════════════════════════════════════════════════
+    //  RIGHT MODULES
+    // ══════════════════════════════════════════════════════
+
+    // Volume / Audio
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "󰝟  Muted",
+        "format-icons": {
+            "headphone": "󰋋",
+            "hands-free": "󰋋",
+            "headset": "󰋋",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "pavucontrol",
+        "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +5%",
+        "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%",
+        "tooltip": false
+    },
+
+    // Network / WiFi
+    "network": {
+        "format-wifi": "󰤨  {essid}",
+        "format-ethernet": "󰈀  Wired",
+        "format-disconnected": "󰤭  No Network",
+        "format-linked": "󰤫  {ifname}",
+        "tooltip-format": "󰤨  {essid}\n⬆ {bandwidthUpBytes}  ⬇ {bandwidthDownBytes}",
+        "tooltip-format-disconnected": "Disconnected",
+        "max-length": 20,
+        "on-click": "nm-connection-editor"
+    },
+
+    // CPU usage
+    "cpu": {
+        "format": "󰘚  {usage}%",
+        "tooltip": true,
+        "interval": 2,
+        "on-click": "kitty --title='System Monitor' btop"
+    },
+
+    // RAM memory
+    "memory": {
+        "format": "󰍛  {used:0.1f}G",
+        "tooltip-format": "Used: {used:0.1f}G / {total:0.1f}G\nAvailable: {avail:0.1f}G",
+        "interval": 5,
+        "on-click": "kitty --title='System Monitor' btop"
+    },
+
+    // Battery (laptop users ke liye — desktop pe comment kar do)
+    "battery": {
+        "states": {
+            "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}  {capacity}%",
+        "format-charging": "󰂄  {capacity}%",
+        "format-plugged": "󰚥  {capacity}%",
+        "format-alt": "{icon} {time}",
+        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip-format": "{timeTo}\nPower draw: {power}W"
+    },
+
+    // System tray (nm-applet, blueman, etc.)
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+
+    // Power menu button
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": false,
+        "on-click": "bash -c 'case $(printf \"⏻ Shutdown\n󰜉 Reboot\n󰌾 Lock\n󰍃 Logout\" | rofi -dmenu -p \"Power\") in \"⏻ Shutdown\") systemctl poweroff ;; \"󰜉 Reboot\") systemctl reboot ;; \"󰌾 Lock\") hyprlock ;; \"󰍃 Logout\") hyprctl dispatch exit ;; esac'"
+    }
+}
